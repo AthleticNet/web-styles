@@ -76,6 +76,12 @@
     cursor: pointer;
 }
 
+// Bootstrap 5.3.4 dropped space-between here (only .btn-close gets margin-left:auto);
+// keep it so headers with other right-side content or a legacy .close don't shift.
+.modal-header, .offcanvas-header {
+    justify-content: space-between;
+}
+
 ////////// From 6.3
 
 .nav-pills > li.active > a > small, .nav-pills > li.active > a:hover > small, .nav-pills > li.active > a:focus > small {
