@@ -60,6 +60,36 @@ $anet-dark-text: (
     }
   }
 
+  // Navigation (_navigation.scss)
+  .nav-underline,
+  .underline-uib-tabs .nav-tabs {
+    box-shadow: inset 0 -2px 0 0 var(--bs-border-color);
+  }
+  @each $class, $key in (TF: tf, XC: xc) {
+    .#{$class} {
+      .nav-underline > li > a,
+      .nav-underline a.nav-link,
+      .underline-uib-tabs .nav-tabs > li > a,
+      .underline-uib-tabs .nav-tabs a.nav-link,
+      .nav-sport .nav-link {
+        color: map-get($anet-dark-text, $key);
+      }
+      .nav-underline > li.active > a,
+      .nav-underline a.active {
+        border-bottom-color: map-get($anet-dark-text, $key) !important;
+      }
+    }
+  }
+  .nav .btn-link,
+  .btn-nav {
+    &:hover {
+      background: var(--bs-tertiary-bg);
+    }
+    &:focus {
+      background: var(--bs-secondary-bg);
+    }
+  }
+
   // Plain text buttons
   @include btn-link-variant(map-get($anet-dark-text, tf), var(--bs-emphasis-color), '.btn-link-tf, .TF .btn-link-sport');
   @include btn-link-variant(map-get($anet-dark-text, xc), var(--bs-emphasis-color), '.btn-link-xc, .XC .btn-link-sport');
