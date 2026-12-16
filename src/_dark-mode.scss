@@ -1,0 +1,90 @@
+// Dark color mode (Bootstrap 5.3 `data-bs-theme="dark"`): Bootstrap's own components switch on their own;
+// these rules cover the Athletic.net colors that are set directly. The brand colors are too dark to read on a
+// dark background, so text uses light tints of them; filled backgrounds (bg-sport, badges, solid buttons) keep them.
+
+$anet-dark-page-bg: #16191c;   // darker than cards (--bs-body-bg #212529), as #ededed is darker than white cards
+
+// light versions of $anet-primary / -tf / -xc / -rr: same hue, readable (7:1+) on the dark card background
+$anet-dark-text: (
+  anet: #f08a85,
+  tf: #8db4e2,
+  xc: #8cc6a0,
+  rr: #c7a3cf,
+);
+
+@include color-mode(dark) {
+  #body,
+  .word-divider-graybg span {
+    background-color: $anet-dark-page-bg;
+  }
+
+  // Text
+  .text-anet,
+  .text-sport {
+    color: map-get($anet-dark-text, anet) !important;
+  }
+  .text-tf,
+  .TF .text-sport {
+    color: map-get($anet-dark-text, tf) !important;
+  }
+  .text-xc,
+  .XC .text-sport {
+    color: map-get($anet-dark-text, xc) !important;
+  }
+  .text-rr,
+  .RR .text-sport {
+    color: map-get($anet-dark-text, rr) !important;
+  }
+  a.text-anet,
+  a.text-tf,
+  a.text-xc,
+  a.text-rr,
+  .text-sport {
+    &:hover,
+    &:focus {
+      color: var(--bs-emphasis-color) !important;
+    }
+  }
+
+  // Headings take the sport color
+  @each $class, $key in (TF: tf, XC: xc, RR: rr) {
+    .#{$class} {
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        color: map-get($anet-dark-text, $key);
+      }
+    }
+  }
+
+  // Plain text buttons
+  @include btn-link-variant(map-get($anet-dark-text, tf), var(--bs-emphasis-color), '.btn-link-tf, .TF .btn-link-sport');
+  @include btn-link-variant(map-get($anet-dark-text, xc), var(--bs-emphasis-color), '.btn-link-xc, .XC .btn-link-sport');
+  @include btn-link-variant(map-get($anet-dark-text, rr), var(--bs-emphasis-color), '.btn-link-rr, .RR .btn-link-sport');
+  @include btn-link-variant(#6ea8fe, var(--bs-emphasis-color), '.btn-link-blue');
+  @include btn-link-variant(var(--bs-secondary-color), var(--bs-emphasis-color), '.btn-link-muted');
+
+  // Outline buttons: the light tint for the text and border, the brand color when filled
+  .btn-outline-anet,
+  .btn-outline-sport {
+    @include button-outline-variant(map-get($anet-dark-text, anet), $color-hover: $white, $active-background: $anet-primary, $active-border: $anet-primary);
+  }
+  .btn-outline-tf,
+  .TF .btn-outline-sport {
+    @include button-outline-variant(map-get($anet-dark-text, tf), $color-hover: $white, $active-background: $anet-tf, $active-border: $anet-tf);
+  }
+  .btn-outline-xc,
+  .XC .btn-outline-sport {
+    @include button-outline-variant(map-get($anet-dark-text, xc), $color-hover: $white, $active-background: $anet-xc, $active-border: $anet-xc);
+  }
+  .btn-outline-rr,
+  .RR .btn-outline-sport {
+    @include button-outline-variant(map-get($anet-dark-text, rr), $color-hover: $white, $active-background: $anet-rr, $active-border: $anet-rr);
+  }
+  .btn-outline-admin {
+    @include button-outline-variant(#f07fb2, $color-hover: $white, $active-background: $anet-admin, $active-border: $anet-admin);
+  }
+}
