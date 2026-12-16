@@ -114,6 +114,10 @@ $anet-dark-text: (
   .RR .btn-outline-sport {
     @include button-outline-variant(map-get($anet-dark-text, rr), $color-hover: $white, $active-background: $anet-rr, $active-border: $anet-rr);
   }
+  // Bootstrap keeps btn-outline-dark dark, which disappears on a dark card: outline it in light gray instead
+  .btn-outline-dark {
+    @include button-outline-variant($gray-300);
+  }
   .btn-outline-admin {
     @include button-outline-variant(#f07fb2, $color-hover: $white, $active-background: $anet-admin, $active-border: $anet-admin);
   }

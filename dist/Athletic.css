@@ -14659,6 +14659,22 @@ a:not([href]):not([tabindex]) {
   --bs-btn-disabled-border-color: #c7a3cf;
   --bs-gradient: none;
 }
+[data-bs-theme=dark] .btn-outline-dark {
+  --bs-btn-color: #dee2e6;
+  --bs-btn-border-color: #dee2e6;
+  --bs-btn-hover-color: #000;
+  --bs-btn-hover-bg: #dee2e6;
+  --bs-btn-hover-border-color: #dee2e6;
+  --bs-btn-focus-shadow-rgb: 222, 226, 230;
+  --bs-btn-active-color: #000;
+  --bs-btn-active-bg: #dee2e6;
+  --bs-btn-active-border-color: #dee2e6;
+  --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+  --bs-btn-disabled-color: #dee2e6;
+  --bs-btn-disabled-bg: transparent;
+  --bs-btn-disabled-border-color: #dee2e6;
+  --bs-gradient: none;
+}
 [data-bs-theme=dark] .btn-outline-admin {
   --bs-btn-color: #f07fb2;
   --bs-btn-border-color: #f07fb2;
