@@ -118,6 +118,14 @@ $anet-dark-text: (
   .btn-outline-dark {
     @include button-outline-variant($gray-300);
   }
+  // .wind is #333 (body.scss): use the muted body color, and a light red when invalid
+  .wind {
+    color: var(--bs-secondary-color);
+
+    &.invalid {
+      color: #ea868f;
+    }
+  }
   .btn-outline-admin {
     @include button-outline-variant(#f07fb2, $color-hover: $white, $active-background: $anet-admin, $active-border: $anet-admin);
   }

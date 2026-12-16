@@ -14675,6 +14675,12 @@ a:not([href]):not([tabindex]) {
   --bs-btn-disabled-border-color: #dee2e6;
   --bs-gradient: none;
 }
+[data-bs-theme=dark] .wind {
+  color: var(--bs-secondary-color);
+}
+[data-bs-theme=dark] .wind.invalid {
+  color: #ea868f;
+}
 [data-bs-theme=dark] .btn-outline-admin {
   --bs-btn-color: #f07fb2;
   --bs-btn-border-color: #f07fb2;
