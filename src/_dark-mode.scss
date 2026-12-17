@@ -24,15 +24,18 @@ $anet-dark-text: (
     color: map-get($anet-dark-text, anet) !important;
   }
   .text-tf,
-  .TF .text-sport {
+  .TF .text-sport,
+  &.TF .text-sport {
     color: map-get($anet-dark-text, tf) !important;
   }
   .text-xc,
-  .XC .text-sport {
+  .XC .text-sport,
+  &.XC .text-sport {
     color: map-get($anet-dark-text, xc) !important;
   }
   .text-rr,
-  .RR .text-sport {
+  .RR .text-sport,
+  &.RR .text-sport {
     color: map-get($anet-dark-text, rr) !important;
   }
   a.text-anet,
@@ -46,9 +49,10 @@ $anet-dark-text: (
     }
   }
 
-  // Headings take the sport color
+  // Headings take the sport color. Each sport rule also matches the sport class on <html> itself (`&.TF`), as on log pages
   @each $class, $key in (TF: tf, XC: xc, RR: rr) {
-    .#{$class} {
+    .#{$class},
+    &.#{$class} {
       h1,
       h2,
       h3,
@@ -66,7 +70,8 @@ $anet-dark-text: (
     box-shadow: inset 0 -2px 0 0 var(--bs-border-color);
   }
   @each $class, $key in (TF: tf, XC: xc) {
-    .#{$class} {
+    .#{$class},
+    &.#{$class} {
       .nav-underline > li > a,
       .nav-underline a.nav-link,
       .underline-uib-tabs .nav-tabs > li > a,
@@ -91,9 +96,9 @@ $anet-dark-text: (
   }
 
   // Plain text buttons
-  @include btn-link-variant(map-get($anet-dark-text, tf), var(--bs-emphasis-color), '.btn-link-tf, .TF .btn-link-sport');
-  @include btn-link-variant(map-get($anet-dark-text, xc), var(--bs-emphasis-color), '.btn-link-xc, .XC .btn-link-sport');
-  @include btn-link-variant(map-get($anet-dark-text, rr), var(--bs-emphasis-color), '.btn-link-rr, .RR .btn-link-sport');
+  @include btn-link-variant(map-get($anet-dark-text, tf), var(--bs-emphasis-color), '.btn-link-tf, .TF .btn-link-sport, &.TF .btn-link-sport');
+  @include btn-link-variant(map-get($anet-dark-text, xc), var(--bs-emphasis-color), '.btn-link-xc, .XC .btn-link-sport, &.XC .btn-link-sport');
+  @include btn-link-variant(map-get($anet-dark-text, rr), var(--bs-emphasis-color), '.btn-link-rr, .RR .btn-link-sport, &.RR .btn-link-sport');
   @include btn-link-variant(#6ea8fe, var(--bs-emphasis-color), '.btn-link-blue');
   @include btn-link-variant(var(--bs-secondary-color), var(--bs-emphasis-color), '.btn-link-muted');
 
@@ -103,15 +108,18 @@ $anet-dark-text: (
     @include button-outline-variant(map-get($anet-dark-text, anet), $color-hover: $white, $active-background: $anet-primary, $active-border: $anet-primary);
   }
   .btn-outline-tf,
-  .TF .btn-outline-sport {
+  .TF .btn-outline-sport,
+  &.TF .btn-outline-sport {
     @include button-outline-variant(map-get($anet-dark-text, tf), $color-hover: $white, $active-background: $anet-tf, $active-border: $anet-tf);
   }
   .btn-outline-xc,
-  .XC .btn-outline-sport {
+  .XC .btn-outline-sport,
+  &.XC .btn-outline-sport {
     @include button-outline-variant(map-get($anet-dark-text, xc), $color-hover: $white, $active-background: $anet-xc, $active-border: $anet-xc);
   }
   .btn-outline-rr,
-  .RR .btn-outline-sport {
+  .RR .btn-outline-sport,
+  &.RR .btn-outline-sport {
     @include button-outline-variant(map-get($anet-dark-text, rr), $color-hover: $white, $active-background: $anet-rr, $active-border: $anet-rr);
   }
   // Bootstrap keeps btn-outline-dark dark, which disappears on a dark card: outline it in light gray instead
