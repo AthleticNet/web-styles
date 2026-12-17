@@ -1,6 +1,6 @@
 {
   "name": "@athletic/web-styles",
-  "version": "9.2.4",
+  "version": "9.2.5",
   "description": "Shared styles for AthleticNet and anet-angular repos",
   "scripts": {
     "build": "npm-run-all web:* app:* -s",
