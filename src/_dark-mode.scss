@@ -138,3 +138,52 @@ $anet-dark-text: (
     @include button-outline-variant(#f07fb2, $color-hover: $white, $active-background: $anet-admin, $active-border: $anet-admin);
   }
 }
+
+// Dark color mode for ng-select: its theme (imported by each component that uses it) sets light colors on :root.
+// html[data-bs-theme] outranks that :root rule wherever the theme is loaded.
+html[data-bs-theme='dark'] {
+  --ng-select-bg: var(--bs-body-bg);
+  --ng-select-primary-text: var(--bs-body-color);
+  --ng-select-disabled-text: var(--bs-secondary-bg);
+  --ng-select-border: var(--bs-border-color);
+  --ng-select-border-dark: var(--bs-border-color);
+  --ng-select-border-light: var(--bs-border-color);
+  --ng-select-border-lighter: var(--bs-border-color);
+  --ng-select-placeholder: var(--bs-secondary-color);
+  --ng-select-input-text: var(--bs-body-color);
+  --ng-select-value-text: var(--bs-body-color);
+  --ng-select-selected: var(--bs-primary-bg-subtle);
+  --ng-select-selected-text: var(--bs-body-color);
+  --ng-select-selected-hover: var(--bs-secondary-bg);
+  --ng-select-selected-border: var(--bs-border-color);
+  --ng-select-marked: var(--bs-tertiary-bg);
+  --ng-select-marked-text: var(--bs-body-color);
+  --ng-select-dropdown-bg: var(--bs-body-bg);
+  --ng-select-dropdown-border: var(--bs-border-color);
+  --ng-select-dropdown-option-bg: var(--bs-body-bg);
+  --ng-select-dropdown-option-text: var(--bs-body-color);
+  --ng-select-dropdown-option-disabled: var(--bs-tertiary-color);
+  --ng-select-dropdown-optgroup-text: var(--bs-secondary-color);
+  --ng-select-dropdown-optgroup-marked: var(--bs-secondary-color);
+  --ng-select-arrow: var(--bs-secondary-color);
+  --ng-select-arrow-hover: var(--bs-body-color);
+  --ng-select-arrow-active: var(--bs-emphasis-color);
+  --ng-select-clear: var(--bs-secondary-color);
+}
+
+// Dark color mode for table variants: Bootstrap 5.3 keeps .table-danger etc. light in dark mode
+html[data-bs-theme='dark'] {
+  @each $variant in primary, secondary, success, info, warning, danger {
+    .table-#{$variant} {
+      --bs-table-color: var(--bs-body-color);
+      --bs-table-bg: var(--bs-#{$variant}-bg-subtle);
+      --bs-table-border-color: var(--bs-#{$variant}-border-subtle);
+      --bs-table-striped-bg: rgba(255, 255, 255, 0.05);
+      --bs-table-striped-color: var(--bs-body-color);
+      --bs-table-active-bg: rgba(255, 255, 255, 0.1);
+      --bs-table-active-color: var(--bs-body-color);
+      --bs-table-hover-bg: rgba(255, 255, 255, 0.075);
+      --bs-table-hover-color: var(--bs-body-color);
+    }
+  }
+}
