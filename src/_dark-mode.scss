@@ -137,6 +137,34 @@ $anet-dark-text: (
   .btn-outline-admin {
     @include button-outline-variant(#f07fb2, $color-hover: $white, $active-background: $anet-admin, $active-border: $anet-admin);
   }
+
+  // In button groups, border the outline buttons in their filled color, so the group reads as one control
+  .btn-group > .btn-outline-anet,
+  .btn-group > .btn-outline-sport {
+    --bs-btn-border-color: #{$anet-primary};
+  }
+  .btn-group > .btn-outline-tf,
+  .TF .btn-group > .btn-outline-sport,
+  &.TF .btn-group > .btn-outline-sport {
+    --bs-btn-border-color: #{$anet-tf};
+  }
+  .btn-group > .btn-outline-xc,
+  .XC .btn-group > .btn-outline-sport,
+  &.XC .btn-group > .btn-outline-sport {
+    --bs-btn-border-color: #{$anet-xc};
+  }
+  .btn-group > .btn-outline-rr,
+  .RR .btn-group > .btn-outline-sport,
+  &.RR .btn-group > .btn-outline-sport {
+    --bs-btn-border-color: #{$anet-rr};
+  }
+  // .text-secondary is the theme gray (#6c757d) in both modes, too dark here: use Bootstrap's dark secondary text color
+  .text-secondary {
+    color: var(--bs-secondary-color) !important;
+  }
+  .form-check-input:disabled {
+    background-color: var(--bs-secondary-bg);
+  }
 }
 
 // Dark color mode for ng-select: its theme (imported by each component that uses it) sets light colors on :root.

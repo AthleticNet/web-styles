@@ -1,6 +1,6 @@
 ﻿// Custom checkbox colors
 .form-check-input, .XC .ignore-sport .form-check-input, .TF .ignore-sport .form-check-input {
-  background-color: #fff;
+  background-color: var(--bs-body-bg);
   border: 1px solid #007bff;
 
   &:focus {
@@ -18,11 +18,11 @@
 }
 
 .TF .form-check-input, .XC .TF .form-check-input {
-  background-color: #fff;
+  background-color: var(--bs-body-bg);
   border: 1px solid $anet-tf;
 
   &:focus {
-    box-shadow: 0 0 0 1px #fff, 0 0 0 0.2rem $anet-tf;
+    box-shadow: 0 0 0 1px var(--bs-body-bg), 0 0 0 0.2rem $anet-tf;
   }
 
   &:checked {
@@ -36,11 +36,11 @@
 }
 
 .XC .form-check-input, .TF .XC .form-check-input {
-  background-color: #fff;
+  background-color: var(--bs-body-bg);
   border: 1px solid $anet-xc;
 
   &:focus {
-    box-shadow: 0 0 0 1px #fff, 0 0 0 0.2rem $anet-xc;
+    box-shadow: 0 0 0 1px var(--bs-body-bg), 0 0 0 0.2rem $anet-xc;
   }
 
   &:checked {
