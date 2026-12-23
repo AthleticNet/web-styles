@@ -14901,7 +14901,8 @@ html[data-bs-theme=dark] .table-danger {
   --bs-table-hover-color: var(--bs-body-color);
 }
 
-html[data-bs-theme=dark] .btn-light {
+html[data-bs-theme=dark] .btn-light,
+html[data-bs-theme=dark] .btn-default {
   --bs-btn-color: var(--bs-body-color);
   --bs-btn-bg: var(--bs-secondary-bg);
   --bs-btn-border-color: var(--bs-secondary-bg);

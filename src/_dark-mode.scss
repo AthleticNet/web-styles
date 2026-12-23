@@ -244,8 +244,9 @@ html[data-bs-theme='dark'] {
   }
 }
 
-// Dark color mode for .btn-light: Bootstrap 5.3 keeps it light in dark mode
-html[data-bs-theme='dark'] .btn-light {
+// Dark color mode for .btn-light: Bootstrap 5.3 keeps it light in dark mode. .btn-default (white, _buttons.scss) looks the same
+html[data-bs-theme='dark'] .btn-light,
+html[data-bs-theme='dark'] .btn-default {
   --bs-btn-color: var(--bs-body-color);
   --bs-btn-bg: var(--bs-secondary-bg);
   --bs-btn-border-color: var(--bs-secondary-bg);
