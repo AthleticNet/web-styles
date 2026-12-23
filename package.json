@@ -31,7 +31,7 @@
   "homepage": "https://github.com/AthleticNet/web-styles#readme",
   "devDependencies": {
     "autoprefixer": "^10.4.15",
-    "cssnano": "^6.0.0",
+    "cssnano": "^10.2.0",
     "npm-run-all2": "^6.0.6",
     "postcss": "^8.4.29",
     "postcss-cli": "^10.1.0",
