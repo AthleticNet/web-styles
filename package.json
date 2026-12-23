@@ -2,14 +2,15 @@
   "name": "@athletic/web-styles",
   "version": "9.2.10",
   "description": "Shared styles for AthleticNet and anet-angular repos",
+  "files": [
+    "dist",
+    "src"
+  ],
   "scripts": {
-    "build": "npm-run-all web:* app:* -s",
-    "web:compile": "sass src/Athletic.scss:dist/Athletic.css --no-source-map",
-    "web:autoprefix": "postcss dist/Athletic.css --replace --use autoprefixer --no-map",
-    "web:minify": "postcss dist/Athletic.css --output dist/Athletic.min.css --use cssnano --no-map",
-    "app:compile": "sass src/Athletic.APP.scss:dist/Athletic.APP.css --no-source-map",
-    "app:autoprefix": "postcss dist/Athletic.APP.css --replace --use autoprefixer --no-map",
-    "app:minify": "postcss dist/Athletic.APP.css --output dist/Athletic.APP.min.css --use cssnano --no-map",
+    "build": "npm run compile && npm run autoprefix && npm run minify",
+    "compile": "sass src/Athletic.scss:dist/Athletic.css src/Athletic.APP.scss:dist/Athletic.APP.css --no-source-map",
+    "autoprefix": "postcss dist/Athletic.css dist/Athletic.APP.css --replace --use autoprefixer --no-map",
+    "minify": "postcss dist/Athletic.css dist/Athletic.APP.css --dir dist --ext .min.css --use cssnano --no-map",
     "patch": "npm version patch"
   },
   "browserslist": [
@@ -22,19 +23,16 @@
     "type": "git",
     "url": "git+https://github.com/AthleticNet/web-styles.git"
   },
-  "keywords": [],
-  "author": "",
   "license": "ISC",
   "bugs": {
     "url": "https://github.com/AthleticNet/web-styles/issues"
   },
   "homepage": "https://github.com/AthleticNet/web-styles#readme",
   "devDependencies": {
-    "autoprefixer": "^10.4.15",
-    "cssnano": "^6.0.0",
-    "npm-run-all2": "^6.0.6",
-    "postcss": "^8.4.29",
-    "postcss-cli": "^10.1.0",
+    "autoprefixer": "^10.7.1",
+    "cssnano": "^10.2.0",
+    "postcss": "^8.5.35",
+    "postcss-cli": "^12.0.0",
     "sass": "1.78.0"
   }
 }
