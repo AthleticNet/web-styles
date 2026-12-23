@@ -172,6 +172,30 @@
     background-color: $anet-rr;
 }
 
+// Border Colors: the outline sport buttons' border, for inputs that sit next to them
+.border-sport {
+    border-color: $anet-primary !important;
+}
+
+.TF .border-sport {
+    border-color: $anet-tf-light !important;
+}
+
+.XC .border-sport {
+    border-color: $anet-xc-light !important;
+}
+
+.RR .border-sport {
+    border-color: $anet-rr-light !important;
+}
+
+// XC accordions: green instead of Bootstrap's blue
+.XC .accordion {
+    --bs-accordion-active-bg: #e8f7e0;
+    --bs-accordion-btn-focus-box-shadow: 0 0 0 0.25rem rgba(10, 180, 35, 0.25);
+    --bs-accordion-btn-active-icon: #{escape-svg(url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='#3f9207'><path fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708'/></svg>"))};
+}
+
 .bg-gender {
 
   &.M,

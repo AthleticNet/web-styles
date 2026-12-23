@@ -102,25 +102,61 @@ $anet-dark-text: (
   @include btn-link-variant(#6ea8fe, var(--bs-emphasis-color), '.btn-link-blue');
   @include btn-link-variant(var(--bs-secondary-color), var(--bs-emphasis-color), '.btn-link-muted');
 
-  // Outline buttons: the light tint for the text and border, the brand color when filled
+  // Outline buttons: the light tint for the text, the brand color for the border and when filled,
+  // so a button group reads as one control. Disabled keeps the border, as in Bootstrap
   .btn-outline-anet,
   .btn-outline-sport {
     @include button-outline-variant(map-get($anet-dark-text, anet), $color-hover: $white, $active-background: $anet-primary, $active-border: $anet-primary);
+    --bs-btn-border-color: #{$anet-primary};
+    --bs-btn-disabled-border-color: #{$anet-primary};
   }
   .btn-outline-tf,
   .TF .btn-outline-sport,
   &.TF .btn-outline-sport {
     @include button-outline-variant(map-get($anet-dark-text, tf), $color-hover: $white, $active-background: $anet-tf, $active-border: $anet-tf);
+    --bs-btn-border-color: #{$anet-tf};
+    --bs-btn-disabled-border-color: #{$anet-tf};
   }
   .btn-outline-xc,
   .XC .btn-outline-sport,
   &.XC .btn-outline-sport {
     @include button-outline-variant(map-get($anet-dark-text, xc), $color-hover: $white, $active-background: $anet-xc, $active-border: $anet-xc);
+    --bs-btn-border-color: #{$anet-xc};
+    --bs-btn-disabled-border-color: #{$anet-xc};
   }
   .btn-outline-rr,
   .RR .btn-outline-sport,
   &.RR .btn-outline-sport {
     @include button-outline-variant(map-get($anet-dark-text, rr), $color-hover: $white, $active-background: $anet-rr, $active-border: $anet-rr);
+    --bs-btn-border-color: #{$anet-rr};
+    --bs-btn-disabled-border-color: #{$anet-rr};
+  }
+  // Inputs next to outline sport buttons: their border color
+  .border-sport {
+    border-color: $anet-primary !important;
+  }
+  .TF .border-sport,
+  &.TF .border-sport {
+    border-color: $anet-tf !important;
+  }
+  .XC .border-sport,
+  &.XC .border-sport {
+    border-color: $anet-xc !important;
+  }
+  .RR .border-sport,
+  &.RR .border-sport {
+    border-color: $anet-rr !important;
+  }
+  // XC accordions: green (_element-colors.scss); Bootstrap sets the dark icons on ::after
+  .XC .accordion,
+  &.XC .accordion {
+    --bs-accordion-active-bg: color-mix(in srgb, #{map-get($anet-dark-text, xc)} 12%, var(--bs-body-bg));
+  }
+  .XC .accordion-button::after,
+  &.XC .accordion-button::after {
+    $icon: escape-svg(url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='#{map-get($anet-dark-text, xc)}'><path fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708'/></svg>"));
+    --bs-accordion-btn-icon: #{$icon};
+    --bs-accordion-btn-active-icon: #{$icon};
   }
   // Bootstrap keeps btn-outline-dark dark, which disappears on a dark card: outline it in light gray instead
   .btn-outline-dark {
@@ -150,26 +186,6 @@ $anet-dark-text: (
     @include button-outline-variant(#f07fb2, $color-hover: $white, $active-background: $anet-admin, $active-border: $anet-admin);
   }
 
-  // In button groups, border the outline buttons in their filled color, so the group reads as one control
-  .btn-group > .btn-outline-anet,
-  .btn-group > .btn-outline-sport {
-    --bs-btn-border-color: #{$anet-primary};
-  }
-  .btn-group > .btn-outline-tf,
-  .TF .btn-group > .btn-outline-sport,
-  &.TF .btn-group > .btn-outline-sport {
-    --bs-btn-border-color: #{$anet-tf};
-  }
-  .btn-group > .btn-outline-xc,
-  .XC .btn-group > .btn-outline-sport,
-  &.XC .btn-group > .btn-outline-sport {
-    --bs-btn-border-color: #{$anet-xc};
-  }
-  .btn-group > .btn-outline-rr,
-  .RR .btn-group > .btn-outline-sport,
-  &.RR .btn-group > .btn-outline-sport {
-    --bs-btn-border-color: #{$anet-rr};
-  }
   // .text-secondary is the theme gray (#6c757d) in both modes, too dark here: use Bootstrap's dark secondary text color
   .text-secondary {
     color: var(--bs-secondary-color) !important;
